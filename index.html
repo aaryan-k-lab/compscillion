@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CompScillion</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="term">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>~/interview-prep — zsh</span></div>
+      <h1 id="title"><span id="ttl">COMPSCILLION // v1.0</span><span class="cur"></span></h1>
+      <pre id="log"></pre>
+    </header>
+    <div class="grid">
+      <main id="main" class="panel" aria-live="polite"></main>
+      <aside class="meter" aria-label="Descent meter">
+        <div class="mh"><span>DEPTH</span><span id="depth">0m</span></div>
+        <div class="shaft"></div><div id="lays"></div><div id="pkt"></div>
+      </aside>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

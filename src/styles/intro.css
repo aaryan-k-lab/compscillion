@@ -1,0 +1,40 @@
+/* Intro: stand-in party trivia screen, glitch, crack, CRT sweep. */
+#ocean { position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--bg); }
+.half { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.6, 0, .9, .5), opacity .7s; }
+.half.l { clip-path: polygon(0 0, 52% 0, 47% 22%, 55% 41%, 46% 63%, 53% 81%, 48% 100%, 0 100%); }
+.half.r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 53% 81%, 46% 63%, 55% 41%, 47% 22%); }
+.split .half.l { transform: translateX(-62%) rotate(-7deg); opacity: 0; }
+.split .half.r { transform: translateX(62%) rotate(7deg); opacity: 0; }
+
+.sea {
+  position: absolute; inset: 0; padding: 20px;
+  display: grid; place-content: center; justify-items: center; text-align: center;
+  background: linear-gradient(#8adaff, #2fa4e7 55%, #1572c4);
+  font-family: 'Baloo 2', system-ui, sans-serif; color: #fff;
+}
+.sea h1 { font-size: clamp(52px, 12vw, 104px); line-height: 1; margin: 0; letter-spacing: .03em; text-shadow: 0 5px 0 #0d5ea8; }
+.sea p { margin: 0 0 4px; font-size: 20px; opacity: .9; }
+.sea .card { background: #fff; color: #0d4f8a; border-radius: 22px; padding: 20px 26px; margin-top: 18px; box-shadow: 0 8px 0 #0d5ea8; font-size: 24px; width: min(420px, 88vw); }
+.sea .fake { margin-top: 12px; border: 3px solid #9bd4ff; border-radius: 12px; padding: 8px; color: #7fb2d6; font-size: 18px; }
+
+.glitch .sea { animation: jit .09s steps(2) infinite; }
+.glitch .sea h1 { text-shadow: -5px 0 #ff2e63, 5px 0 #00e5ff, 0 5px 0 #0d5ea8; }
+@keyframes jit {
+  0% { transform: translate(0); }
+  50% { transform: translate(-7px, 3px) skewX(-3deg); filter: hue-rotate(50deg) saturate(1.6); }
+  100% { transform: translate(6px, -2px); }
+}
+
+#rain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.sweep {
+  position: absolute; left: 0; right: 0; height: 140px; top: -140px; z-index: 3;
+  background: linear-gradient(transparent, rgba(74, 222, 128, .25) 80%, #4ade80 97%, transparent);
+  animation: sw .55s linear forwards;
+}
+@keyframes sw { to { top: 100%; } }
+
+#skip {
+  position: fixed; top: 12px; right: 12px; z-index: 30; min-height: 44px;
+  background: rgba(10, 14, 23, .55); border: 1px solid rgba(255, 255, 255, .35); border-radius: 8px;
+  padding: 10px 14px; font: 13px var(--mono); color: #fff;
+}

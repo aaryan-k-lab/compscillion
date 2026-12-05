@@ -1,0 +1,16 @@
+{
+  "name": "compscillion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rapid-fire CS interview prep game: 7 prompts, 40 seconds each, precise answers sink deeper.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
